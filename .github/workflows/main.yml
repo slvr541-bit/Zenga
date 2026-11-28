@@ -1,5 +1,5 @@
 Name: RDP
-# rdp by JoyWardanaa modifed
+# rdp by Zenga modifed
 on:
 workflow_dispatch:
 jobs:
@@ -7,7 +7,7 @@ secure-rdp:
 runs-on: windows-latest
 timeout-minutes: 3600
 steps:
-- name: Configure Core RDP Settings By JoyWardanaa
+- name: Configure Core RDP Settings By Zenga
 run: |
 Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0 -Force
 Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "UserAuthentication" -Value 0 -Force
@@ -17,8 +17,8 @@ netsh advfirewall firewall add rule name="RDP-Tailscale" dir=in action=allow pro
 Restart-Service -Name TermService -Force
 - name: Create RDP User with Secure Password
 run: |
-$username = "JoyWardana"
-$password = "JoyDev@123"
+$username = "Zenga01"
+$password = "Zenga@123"
 $securePass = ConvertTo-SecureString $password -AsPlainText -Force
 New-LocalUser -Name $username -Password $securePass -AccountNeverExpires
 Add-LocalGroupMember -Group "Administrators" -Member $username
